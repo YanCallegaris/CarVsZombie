@@ -19,8 +19,16 @@ public class Car : MonoBehaviour
         if (collision.gameObject.tag == "Zombie")
         {
             collision.gameObject.GetComponent<Rigidbody>().isKinematic = false;
-            collision.gameObject.GetComponent<Rigidbody>().AddForce(Vector3.up * 300);
-            collision.gameObject.GetComponent<Animator>().enabled = false;
+            collision.gameObject.GetComponent<Rigidbody>().AddForce(Vector3.up * 50);
+            StartCoroutine(AnimationZombie(collision.gameObject));
         }
+    }
+
+    IEnumerator AnimationZombie(GameObject zombie)
+    {
+        yield return new WaitForSeconds(.05f);
+        zombie.GetComponent<Animator>().SetTrigger("CarHit");
+        yield return new WaitForSeconds(1f);
+        zombie.GetComponent<Animator>().enabled = false;
     }
 }
